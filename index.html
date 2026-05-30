@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>住 — 全台冷知識盤點</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500;700&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1a1712;
+  --paper: #f5f0e8;
+  --paper-dark: #ede8db;
+  --accent: #c84b2f;
+  --accent-pale: #f0e0db;
+  --muted: #7a7368;
+  --border: #d4ccbc;
+  --tag-bg: #2b2820;
+  --tag-text: #f5f0e8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Noto Serif TC', serif;
+  font-weight: 300;
+  line-height: 1.75;
+  min-height: 100vh;
+}
+
+/* HEADER */
+.masthead {
+  border-bottom: 2px solid var(--ink);
+  padding: 3rem 3rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+.masthead::before {
+  content: '住';
+  position: absolute;
+  right: -20px;
+  top: -40px;
+  font-size: 300px;
+  color: var(--paper-dark);
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+  letter-spacing: -10px;
+}
+.overline {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: .25em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+h1 {
+  font-size: clamp(28px, 5vw, 52px);
+  font-weight: 500;
+  letter-spacing: .02em;
+  line-height: 1.15;
+  margin-bottom: .75rem;
+}
+.subtitle {
+  font-size: 14px;
+  color: var(--muted);
+  max-width: 520px;
+  line-height: 1.7;
+}
+
+/* FILTER BAR */
+.filter-bar {
+  padding: 1.25rem 3rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  background: var(--paper);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.filter-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: .15em;
+  color: var(--muted);
+  margin-right: 4px;
+}
+.filter-btn {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: .08em;
+  padding: 5px 12px;
+  border: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all .15s;
+}
+.filter-btn:hover, .filter-btn.active {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.count-badge {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--accent);
+  margin-left: auto;
+}
+
+/* GRID */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 0;
+  border-left: 1px solid var(--border);
+}
+
+.card {
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 2rem 2rem 1.75rem;
+  position: relative;
+  transition: background .2s;
+  cursor: default;
+}
+.card:hover {
+  background: var(--paper-dark);
+}
+.card.hidden { display: none; }
+
+.card-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--border);
+  letter-spacing: .1em;
+  margin-bottom: 1.25rem;
+}
+
+.card-industry {
+  display: inline-block;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  background: var(--tag-bg);
+  color: var(--tag-text);
+  padding: 3px 8px;
+  margin-bottom: 1rem;
+}
+
+.card-location {
+  display: inline-block;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: .12em;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 2px 8px;
+  margin-left: 6px;
+}
+
+.card-object {
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: .02em;
+  line-height: 1.3;
+  margin-bottom: .75rem;
+  color: var(--ink);
+}
+
+.card-hook {
+  font-size: 13px;
+  color: var(--accent);
+  font-style: italic;
+  font-family: 'Playfair Display', serif;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--accent);
+}
+
+.card-detail {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.card-cross {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--border);
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: .08em;
+  color: var(--ink);
+}
+.cross-label {
+  color: var(--muted);
+  margin-right: 4px;
+}
+.cross-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+.cross-tag {
+  background: var(--accent-pale);
+  color: var(--accent);
+  padding: 2px 8px;
+  font-size: 10px;
+}
+
+/* SECTION DIVIDER */
+.section-head {
+  grid-column: 1 / -1;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 1.5rem 2rem .75rem;
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  background: var(--paper-dark);
+}
+.section-head h2 {
+  font-size: 11px;
+  font-family: 'DM Mono', monospace;
+  letter-spacing: .2em;
+  font-weight: 400;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.section-line {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* FOOTER */
+footer {
+  padding: 2.5rem 3rem;
+  border-top: 2px solid var(--ink);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.footer-note {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: .08em;
+  line-height: 1.8;
+}
+.total {
+  font-size: 48px;
+  font-weight: 300;
+  color: var(--border);
+  line-height: 1;
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <p class="overline">音樂名片企劃 / 食衣住行 / 冷知識盤點 / 全台版</p>
+  <h1>住的<br>背面</h1>
+  <p class="subtitle">你每天住在裡面卻從沒想過的東西，背後是一個撐起台灣出口的產業。這是一份盤點，等待你決定聚焦在哪裡。</p>
+</header>
+
+<div class="filter-bar">
+  <span class="filter-label">篩選 /</span>
+  <button class="filter-btn active" data-filter="all">全部</button>
+  <button class="filter-btn" data-filter="北部">北部</button>
+  <button class="filter-btn" data-filter="中部">中部</button>
+  <button class="filter-btn" data-filter="南部">南部</button>
+  <button class="filter-btn" data-filter="東部">東部</button>
+  <button class="filter-btn" data-filter="全台">全台</button>
+  <span class="count-badge" id="countBadge">共 <span id="countNum">24</span> 則</span>
+</div>
+
+<div class="grid" id="grid">
+
+  <!-- ───── 螺絲扣件 ───── -->
+  <div class="section-head" data-section="screw">
+    <h2>螺絲 · 扣件</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="card" data-region="中部">
+    <div class="card-num">001</div>
+    <span class="card-industry">螺絲扣件</span><span class="card-location">彰化田中</span>
+    <h3 class="card-object">你家IKEA家具的螺絲，<br>跟波音客機的艙壁在用同一顆</h3>
+    <p class="card-hook">「彰化田中生產全球流通的螺絲，出口量佔台灣工業扣件一大部分，買家裡有宜家，也有航太維修廠。」</p>
+    <p class="card-detail">台灣是全球第三大螺絲出口國，彰化是核心產區。一顆M5螺絲的公差要求是±0.02mm，跟手術器械的精密等級相同。同一條產線早上出貨給建設公司，下午出貨給飛機零件商，沒有人覺得奇怪。</p>
+    <div class="card-cross">
+      <span class="cross-label">跨界應用 →</span>
+      <div class="cross-items">
+        <span class="cross-tag">航太維修</span>
+        <span class="cross-tag">家具組裝</span>
+        <span class="cross-tag">建築帷幕牆</span>
+        <span class="cross-tag">汽車底盤</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-region="南部">
+    <div class="card-num">002</div>
+    <span class="card-industry">螺絲扣件</span><span class="card-location">岡山</span>
+    <h3 class="card-object">台灣螺絲帝國的首都，<br>在高雄岡山</h3>
+    <p class="card-hook">「岡山是台灣最密集的螺絲生產聚落，年出口值超過百億，但多數台灣人根本不知道這個地方的存在。」</p>
+    <p class="card-detail">岡山鎮集中了數百家螺絲相關廠商，從冷間鍛造、熱處理、電鍍到品管一條街都有。這裡的師傅用聲音和手感判斷螺紋品質，不需要測量儀器。台灣螺絲之所以便宜又精準，是因為聚落效應讓整條供應鏈走路五分鐘就能解決。</p>
+    <div class="card-cross">
+      <span class="cross-label">跨界應用 →</span>
+      <div class="cross-items">
+        <span class="cross-tag">自行車產業</span>
+        <span class="cross-tag">風力發電</span>
+        <span class="cross-tag">醫療床架</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───── 磁磚陶瓷 ───── -->
+  <div class="section-head">
+    <h2>磁磚 · 陶瓷</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="card" data-region="北部">
+    <div class="card-num">003</div>
+    <span class="card-industry">磁磚陶瓷</span><span class="card-location">鶯歌</span>
+    <h3 class="card-object">燒地板的窯，<br>也燒你喝咖啡的杯子</h3>
+    <p class="card-hook">「鶯歌磁磚廠的窯爐溫度達1200°C，比熔鋼還高。同一條窯線週一燒地磚，週五可能燒文創陶杯，師傅換的只是模具。」</p>
+    <p class="card-detail">鶯歌的陶瓷產業從清朝就開始，現在同時生產建築磁磚和生活陶器。磁磚背面的紋路（背溝）是為了增加與水泥的咬合力，但同樣的表面紋路邏輯也用在半導體散熱基板上。磁磚釉面的防汙技術，原理跟防水登山外套的塗層相同。</p>
+    <div class="card-cross">
+      <span class="cross-label">跨界應用 →</span>
+      <div class="cross-items">
+        <span class="cross-tag">文創餐具</span>
+        <span class="cross-tag">藝術裝置</span>
+        <span class="cross-tag">散熱基板概念</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-region="北部">
+    <div class="card-num">004</div>
+    <span class="card-industry">磁磚陶瓷</span><span class="card-location">鶯歌</span>
+    <h3 class="card-object">台灣磁磚正在被中國打死，<br>但沒人知道</h3>
+    <p class="card-hook">「中國磁磚以低於成本的價格傾銷台灣，鶯歌的磁磚廠數量從高峰的數百家剩下不到三分之一，但台灣的廁所還在貼磁磚。」</p>
+    <p class="card-detail">台灣磁磚進口量長期超過本土生產量，消費者幾乎無感。留下來的鶯歌老廠轉型做訂製、藝術磁磚或出口，靠的是幾十年的技術底氣。這是一個產業正在消失、但使用者完全不知情的故事。</p>
+    <div class="card-cross">
+      <span class="cross-label">跨界應用 →</span>
+      <div class="cross-items">
+        <span class="cross-tag">產業存亡議題</span>
+        <span class="cross-tag">貿易衝突</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───── 玻璃 ───── -->
+  <div class="section-head">
+    <h2>玻璃 · 窗材</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="card" data-region="全台">
+    <div class="card-num">005</div>
+    <span class="card-industry">玻璃</span><span class="card-location">台玻/全台供應</span>
+    <h3 class="card-object">你家窗戶的玻璃，<br>跟你手機螢幕是同一種製程</h3>
+    <p class="card-hook">「浮法玻璃製程（float glass）生產建築用平板玻璃，同樣的技術也生產LCD面板用的玻璃基板。台玻同時是建材廠和面板廠的供應商。」</p>
+    <p class="card-detail">浮法玻璃的原理是把熔融玻璃液浮在熔融錫液上，靠表面張力自然攤平，得到絕對平整的表面。這個技術1950年代由英國皮爾金頓發明，現在台灣、中國廠都在用。建築用的Low-E玻璃（低輻射鍍膜）的真空鍍膜技術，跟太陽能電池的抗反射鍍膜同出一轍。</p>
+    <div class="card-cross">
+      <span class="cross-label">跨界應用 →</span>
+      <div class="cross-items">
+        <span class="cross-tag">LCD面板基板</span>
+        <span class="cross-tag">太陽能玻璃</span>
+        <span class="cross-tag">汽車擋風玻璃</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-region="北部">
+    <div class="card-num">006</div>
+    <span class="card-industry">鋁門窗</span><span class="card-location">桃園、新莊</span>
+    <h3 class="card-object">你家鋁窗的鋁，<br>跟捷運車廂的結構材是同一種合金</h3>
+    <p class="card-hook">「建築用鋁擠型（aluminum extrusion）的6063合金系列，跟軌道運輸車廂結構件用的規格高度重疊。台灣鋁業廠部分產線同時供應兩個市場。」</p>
+    <p class="card-detail">鋁擠型的製程是把鋁錠加熱到軟化點，用模具「擠」出特定截面形狀，原理跟擠牙膏一樣。一個複雜的鋁窗框截面，背後是幾個月的模具設計。台灣的鋁型材廠在桃園、台中都有重要聚落，部分廠商同時出貨給建商和電子散熱件廠。</p>
+    <div class="card-cross">
+      <span class="cross-label">跨界應用 →</span>
+      <div class="cross-items">
+        <span class="cross-tag">捷運車廂</span>
+        <span class="cross-tag">電腦散熱器</span>
+        <span class="cross-tag">帷幕牆</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───── 塗料 ───── -->
+  <div class="section-head">
+    <h2>塗料 · 油漆</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="card" data-region="全台">
+    <div class="card-num">007</div>
+    <span class="card-industry">塗料</span><span class="card-location">永記造漆/全台</span>
+    <h3 class="card-object">你家牆壁的白，<br>跟防曬乳的核心成分一樣</h3>
+    <p class="card-hook">「鈦白粉（TiO₂）是白色乳膠漆最關鍵的遮蔽成分，同時也是化學防曬乳阻擋紫外線的主要原料。你每天塗在臉上和塗在牆上的白，是同一種東西。」</p>
+    <p class="card-detail">鈦白粉的折射率是所有白色顏料中最高的，能把光線完全散射，所以覆蓋力強。台灣沒有鈦白粉生產，全部進口，卻是塗料業的命脈原料。除了油漆和防曬，TiO₂也用在食品添加劑（讓糖果更白）、造紙和塑膠著色。</p>
+    <div class="card-cross">
+      <span class="cross-label">跨界應用 →</span>
+      <div class="cross-items">
+        <span class="cross-tag">防曬乳</span>
+        <span class="cross-tag">食品添加劑</span>
+        <span class="cross-tag">汽車烤漆</span>
+        <span class="cross-tag">造紙</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-region="全台">
+    <div class="card-num">008</div>
+    <span class="card-industry">塗料</span><span class="card-location">全台塗料廠</span>
+    <h3 class="card-object">調色師傅用耳朵，<br>不用眼睛</h3>
+    <p class="card-hook">「資深調色師傅憑攪拌聲的音調和阻力手感判斷塗料的稠度和乳化狀態，這個技能需要十年養成，機器至今無法完全複製。」</p>
+    <p class="card-detail">塗料的稠度直接影響施工性和成膜效果，太稀流掛，太稠刷不開。機器可以量黏度數值，但老師傅的耳朵和手感能感知的是整體的「活性」——乳化狀態、分散均勻度——這些是數字量不到的。這個身體知識正在隨著老師傅退休而消失。</p>
+    <div class="card-cross">
+      <span class="cross-label">跨界應用 →</span>
+      <div class="cross-items">
+        <span class="cross-tag">聲音即感知</span>
+        <span class="cross-tag">身體知識</span>
+        <span class="cross-tag">工藝消逝議題</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───── 燈具照明 ───── -->
+  <div class="section-head">
+    <h2>燈具 · 照明</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="card" data-region="全台">
+    <div class="card-num">009</div>
+    <span class="card-industry">照明</span><span class="card-location">晶電/億光/全台</span>
+    <h3 class="card-object">你家的LED燈珠，<br>跟手術無影燈是同一顆晶片</h3>
+    <p class="card-hook">「台灣是全球LED晶片重要產地，晶電（現晶成）的晶片同時流向家用燈具、醫療無影燈、植物工廠、演唱會舞台燈，分類靠的只是封裝和驅動電路不同。」</p>
+    <p class="card-detail">LED的光效（每瓦流明數）決定它去哪個市場：效率較低的做裝飾燈，高效率的進手術室和植物工廠，頂規的進軍用和航太。同一片晶圓，切出來的晶粒依量測結果分箱，決定它這輩子照哪裡。台灣LED產業在2010年代的全盛期，全球市場佔有率曾超過40%。</p>
+    <div class="card-cross">
+      <span class="cross-label">跨界應用 →</span>
+      <div class="cross-items">
+        <span class="cross-tag">手術無影燈</span>
+        <span class="cross-tag">植物工廠</span>
+        <span class="cross-tag">演唱會燈光</span>
+        <span class="cross-tag">軍用照明</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-region="中部">
+    <div class="card-num">010</div>
+    <span class="card-industry">照明</span><span class="card-location">台中、彰化</span>
+    <h3 class="card-object">燈具散熱器的設計，<br>跟CPU散熱器是同一套邏輯</h3>
+    <p class="card-hook">「LED燈具的鋁製散熱鰭片和電腦CPU散熱器用的是同一種熱傳導工程原理，部分台灣燈具廠的散熱設計工程師，前一份工作在電子散熱廠。」</p>
+    <p class="card-detail">LED不發熱是誤解。LED燈珠的光電轉換效率約30-50%，剩下的能量全部變成熱，如果不散掉，晶片壽命從五萬小時縮短到幾千小時。所以一個好燈具，散熱設計比外型更重要。這個知識在建材業和電子業之間幾乎從不交流。</p>
+    <div class="card-cross">
+      <span class="cross-label">跨界應用 →</span>
+      <div class="cross-items">
+        <span class="cross-tag">電腦散熱</span>
+        <span class="cross-tag">電動車電池熱管理</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───── 隔音隔熱 ───── -->
+  <div class="section-head">
+    <h2>隔音 · 隔熱</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="card" data-region="北部">
+    <div class="card-num">011</div>
+    <span class="card-industry">隔音材</span><span class="card-location">桃園、林口</span>
+    <h3 class="card-object">讓建築安靜的材料，<br>跟讓音樂誕生的材料是同一個</h3>
+    <p class="card-hook">「建築隔音棉和錄音室吸音棉的材料本質相同，都是多孔纖維結構靠空氣摩擦消耗聲波能量。蓋你家隔間牆的材料，可能就在某個錄音室的牆裡。」</p>
+    <p class="card-detail">岩棉（mineral wool）、玻璃棉的隔音原理是讓聲波進入纖維間隙，靠摩擦把聲能轉成熱能耗散。錄音室用的專業吸音棉和建築用隔音棉在物理原理上沒有差異，只是密度和厚度的調整。矽酸鈣板作為輕隔間的主結構，同時也是許多小型錄音室牆體的首選。讓聲音消失的材料，也讓音樂的誕生成為可能。</p>
+    <div class="card-cross">
+      <span class="cross-label">跨界應用 →</span>
+      <div class="cross-items">
+        <span class="cross-tag">錄音室</span>
+        <span class="cross-tag">電影院</span>
+        <span class="cross-tag">KTV包廂</span>
+        <span class="cross-tag">工業噪音防治</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-region="全台">
+    <div class="card-num">012</div>
+    <span class="card-industry">隔熱材</span><span class="card-location">全台</span>
+    <h3 class="card-object">屋頂隔熱棉的原理，<br>跟太空梭隔熱瓦一樣</h3>
+    <p class="card-hook">「岩棉靠纖維間的靜止空氣層阻隔熱傳導，太空梭的隔熱磚靠陶瓷纖維間的真空（或低壓）做到同樣的事。原理相同，只是一個在地球上，一個在大氣層邊緣。」</p>
+    <p class="card-detail">熱只能靠傳導、對流、輻射三種方式傳遞。岩棉把空氣困在纖維間讓對流消失，傳導路徑被切斷，就達到隔熱效果。太空梭的隔熱磚用的是氧化矽陶瓷纖維，原理一模一樣。台灣因為氣候潮濕，屋頂隔熱的需求相對南部以「防潮隔熱」為主，而非純粹隔高溫。</p>
+    <div class="card-cross">
+      <span class="cross-label">跨界應用 →</span>
+      <div class="cross-items">
+        <span class="cross-tag">航太隔熱</span>
+        <span class="cross-tag">冷鏈保溫箱</span>
+        <span class="cross-tag">工業高溫爐</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───── 防水材 ───── -->
+  <div class="section-head">
+    <h2>防水 · 密封</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="card" data-region="北部">
+    <div class="card-num">013</div>
+    <span class="card-industry">防水材</span><span class="card-location">五股、泰山</span>
+    <h3 class="card-object">你家屋頂防水層的高分子，<br>跟外科手術衣的防水層同類</h3>
+    <p class="card-hook">「SBS改質瀝青防水毯和手術衣的防水透氣膜都屬於高分子聚合物防水材料，台灣防水材廠曾同時接建設公司和醫療用品採購的訂單。」</p>
+    <p class="card-detail">台灣年均降雨量2500毫米，是世界平均值的2.6倍，防水材需求特別大。北台灣的防水材聚落在五股、泰山一帶。防水的核心邏輯是「讓水分子無法通過，但讓水蒸氣可以」——建築防水膜和醫療防護衣追求的是同一件事，差別只是基材和使用場景。</p>
+    <div class="card-cross">
+      <span class="cross-label">跨界應用 →</span>
+      <div class="cross-items">
+        <span class="cross-tag">手術防護衣</span>
+        <span class="cross-tag">隧道防水</span>
+        <span class="cross-tag">地下室工程</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───── 衛浴 ───── -->
+  <div class="section-head">
+    <h2>衛浴設備</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="card" data-region="北部">
+    <div class="card-num">014</div>
+    <span class="card-industry">衛浴</span><span class="card-location">和成HCG/鶯歌</span>
+    <h3 class="card-object">台灣有一個馬桶品牌，<br>賣到全世界沒人知道它是台灣的</h3>
+    <p class="card-hook">「和成欣業（HCG）是台灣最老的衛浴品牌之一，在東南亞、中東、北美都有市場，是極少數打入國際的台灣建材品牌，但台灣人自己也常不知道它從哪裡來。」</p>
+    <p class="card-detail">HCG成立於1913年，最初是做陶瓷絕緣礙子（電線的瓷製支架），後來才轉入衛浴。這個轉型本身就是一個故事：從電力基礎設施到家居生活，用的是同一種燒陶技術。馬桶陶瓷的燒製工藝跟工業用耐酸鹼陶瓷部分技術相通。</p>
+    <div class="card-cross">
+      <span class="cross-label">跨界應用 →</span>
+      <div class="cross-items">
+        <span class="cross-tag">電力礙子</span>
+        <span class="cross-tag">工業陶瓷</span>
+        <span class="cross-tag">國際建材市場</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-region="全台">
+    <div class="card-num">015</div>
+    <span class="card-industry">衛浴</span><span class="card-location">全台</span>
+    <h3 class="card-object">蓮蓬頭的水流設計，<br>用的是和飛機引擎噴嘴同一套流體力學</h3>
+    <p class="card-hook">「高壓蓮蓬頭的噴孔排列和噴射角度涉及流體力學計算，頂規產品的流場模擬跟工業噴嘴、醫療霧化器的設計方法論相同。」</p>
+    <p class="card-detail">流體通過細孔的壓力、流速、噴灑角度，受孔徑、孔深、孔形截面和背壓共同決定。這些計算在航太、醫療、消防噴頭和蓮蓬頭設計裡是共通的。台灣有中小型衛浴零件廠掌握精密噴孔加工技術，同時接衛浴和工業噴嘴的訂單。</p>
+    <div class="card-cross">
+      <span class="cross-label">跨界應用 →</span>
+      <div class="cross-items">
+        <span class="cross-tag">工業噴嘴</span>
+        <span class="cross-tag">醫療霧化器</span>
+        <span class="cross-tag">消防灑水頭</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───── 水泥鋼筋 ───── -->
+  <div class="section-head">
+    <h2>水泥 · 鋼筋</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="card" data-region="全台">
+    <div class="card-num">016</div>
+    <span class="card-industry">水泥</span><span class="card-location">台泥/亞泥/花蓮</span>
+    <h3 class="card-object">你吃的胃藥主成分，<br>跟蓋你家房子的原料一樣</h3>
+    <p class="card-hook">「水泥的主要原料是石灰石（碳酸鈣），制酸劑（胃藥）的主成分也是碳酸鈣。你家牆壁和你吃的藥，用的是同一種礦物，差別在純度和加工方式。」</p>
+    <p class="card-detail">台灣的水泥廠（台泥、亞泥）大多設在花蓮、蘇澳一帶，靠近石灰石礦山。水泥生產是高能耗產業，每生產一噸水泥排放約0.8噸CO₂。台灣的建築密度讓我們是全球水泥消耗密度最高的地區之一。另一個冷知識：高爐水泥的副產品爐石粉，可以改良酸性農地，讓稻米長得更好。</p>
+    <div class="card-cross">
+      <span class="cross-label">跨界應用 →</span>
+      <div class="cross-items">
+        <span class="cross-tag">制酸劑原料</span>
+        <span class="cross-tag">農地改良</span>
+        <span class="cross-tag">紙張填充劑</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-region="全台">
+    <div class="card-num">017</div>
+    <span class="card-industry">水泥</span><span class="card-location">全台</span>
+    <h3 class="card-object">有一種水泥，裂了會自己長好</h3>
+    <p class="card-hook">「自癒合混凝土（self-healing concrete）在水泥中埋入休眠細菌孢子，裂縫出現時水分進入，細菌活化並分泌碳酸鈣填補裂縫。牆壁在呼吸。」</p>
+    <p class="card-detail">這項技術由荷蘭代爾夫特大學研發，目前仍在工程驗證階段，但原理已成立。台灣因地震頻繁，結構裂縫是長期問題，這種仿生修復材料的應用潛力很大。細菌孢子可以在乾燥的水泥環境休眠超過200年，等待水分觸發。</p>
+    <div class="card-cross">
+      <span class="cross-label">跨界應用 →</span>
+      <div class="cross-items">
+        <span class="cross-tag">仿生材料</span>
+        <span class="cross-tag">自我修復技術</span>
+        <span class="cross-tag">地震防災</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───── 竹材木材 ───── -->
+  <div class="section-head">
+    <h2>竹材 · 木作</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="card" data-region="中部">
+    <div class="card-num">018</div>
+    <span class="card-industry">竹材</span><span class="card-location">南投竹山</span>
+    <h3 class="card-object">抗拉強度跟鋼材接近，<br>重量只有六分之一</h3>
+    <p class="card-hook">「竹材的抗拉強度可達280MPa，接近低碳鋼的水準，但密度只有0.8g/cm³，是鋼的九分之一。竹子是自然界最接近工程材料規格的植物。」</p>
+    <p class="card-detail">竹山是台灣最重要的竹材產區，但產業在1970-80年代塑膠普及後大幅萎縮。現在竹材正在復興，原因是碳中和議題——竹子生長速度極快（部分品種每天可長90cm），固碳效率高。竹炭的吸附能力跟工業用活性碳同級，可用於淨水和空氣淨化。竹纖維正在被研究作為碳纖維複合材料的替代品。</p>
+    <div class="card-cross">
+      <span class="cross-label">跨界應用 →</span>
+      <div class="cross-items">
+        <span class="cross-tag">竹炭淨水</span>
+        <span class="cross-tag">碳纖維替代研究</span>
+        <span class="cross-tag">樂器共鳴板</span>
+        <span class="cross-tag">固碳材料</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-region="北部">
+    <div class="card-num">019</div>
+    <span class="card-industry">木作</span><span class="card-location">三重、蘆洲</span>
+    <h3 class="card-object">你家系統家具的板材，<br>八成從奧地利坐船來的</h3>
+    <p class="card-hook">「台灣系統家具普遍使用的塑合板（particle board）、MDF，主要進口自奧地利、德國、比利時。你在台灣買的「台灣製」系統家具，原料可能橫越半個地球。」</p>
+    <p class="card-detail">台灣木材自給率極低，大量仰賴進口。三重、蘆洲的木作工坊是台北舊有的木作聚落，現在多轉型做客製化訂製家具。夾板的膠合層積技術原理跟碳纖維複合材料的預浸材層積是同一套概念，差別在纖維種類和樹脂體系。老師傅用鉋刀推出的木頭刨花聲，是許多人關於「家」的最早聲音記憶之一。</p>
+    <div class="card-cross">
+      <span class="cross-label">跨界應用 →</span>
+      <div class="cross-items">
+        <span class="cross-tag">航空複合材料概念</span>
+        <span class="cross-tag">樂器製作</span>
+        <span class="cross-tag">聲音記憶</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───── 石材 ───── -->
+  <div class="section-head">
+    <h2>石材</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="card" data-region="東部">
+    <div class="card-num">020</div>
+    <span class="card-industry">石材</span><span class="card-location">花蓮</span>
+    <h3 class="card-object">你家浴室的大理石粉末，<br>可能也在你刷牙</h3>
+    <p class="card-hook">「碳酸鈣（大理石的主成分）是牙膏的主要研磨劑。花蓮大理石加工廠的石材粉末，部分流向食品添加劑和牙膏原料市場。」</p>
+    <p class="card-detail">花蓮的大理石礦藏在台灣屬世界級規模，但近年因環保和原住民土地議題，採礦受到更多限制。花崗岩含有微量天然放射性元素（鈾、釷），輻射量比一般磚瓦稍高，但仍遠低於安全標準，建材業並不會特別標示這件事。石材研磨產生的粉塵（矽塵）是職業病重要議題，老師傅的肺是這個產業最沉默的代價。</p>
+    <div class="card-cross">
+      <span class="cross-label">跨界應用 →</span>
+      <div class="cross-items">
+        <span class="cross-tag">牙膏研磨劑</span>
+        <span class="cross-tag">食品添加劑</span>
+        <span class="cross-tag">工業研磨材料</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───── 地板材 ───── -->
+  <div class="section-head">
+    <h2>地板材</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="card" data-region="北部">
+    <div class="card-num">021</div>
+    <span class="card-industry">地板材</span><span class="card-location">汐止、內湖</span>
+    <h3 class="card-object">你家PVC地板，<br>跟輸血袋是同一種材料</h3>
+    <p class="card-hook">「PVC（聚氯乙烯）地板和醫療用輸血袋、點滴袋都是PVC製品。你踩的地板和救人的血袋，分子結構相同，差別在添加劑配方。」</p>
+    <p class="card-detail">PVC是全球第二大量生產的塑膠，廉價、耐用、防水。建材用PVC地板加入增塑劑讓它柔軟，醫療用PVC袋則使用醫療級增塑劑。環保爭議在於：部分PVC增塑劑（鄰苯二甲酸酯類）被懷疑是內分泌干擾素，現在高端產品逐漸改用替代增塑劑。台灣PVC地板有部分外銷，是不起眼但規模不小的出口項目。</p>
+    <div class="card-cross">
+      <span class="cross-label">跨界應用 →</span>
+      <div class="cross-items">
+        <span class="cross-tag">醫療輸液袋</span>
+        <span class="cross-tag">電線絕緣層</span>
+        <span class="cross-tag">雨衣</span>
+        <span class="cross-tag">汽車內裝</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───── 五金鎖具 ───── -->
+  <div class="section-head">
+    <h2>五金 · 鎖具</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="card" data-region="中部">
+    <div class="card-num">022</div>
+    <span class="card-industry">五金鎖具</span><span class="card-location">台中神岡、豐原</span>
+    <h3 class="card-object">門鎖的彈珠彈簧，<br>精度跟注射針頭的彈簧一樣</h3>
+    <p class="card-hook">「鎖芯的彈珠彈簧直徑約1mm，壓縮力公差需控制在幾十克以內，跟醫療注射器的微型彈簧精度需求重疊。台中神岡有廠商同時接兩種訂單。」</p>
+    <p class="card-detail">彈簧的精密製造是台灣低調的強項之一。豐原、神岡的精密五金聚落，不只做鎖具，也供應汽車、醫療、電子業。合葉（鉸鍊）的扭力曲線設計，跟義肢膝關節的阻尼設計在工程思路上是同一件事：控制旋轉阻力在特定角度的變化規律。</p>
+    <div class="card-cross">
+      <span class="cross-label">跨界應用 →</span>
+      <div class="cross-items">
+        <span class="cross-tag">醫療微型彈簧</span>
+        <span class="cross-tag">義肢關節</span>
+        <span class="cross-tag">汽車五金</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───── 家具聚落 ───── -->
+  <div class="section-head">
+    <h2>家具聚落</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="card" data-region="中部">
+    <div class="card-num">023</div>
+    <span class="card-industry">家具</span><span class="card-location">彰化永靖</span>
+    <h3 class="card-object">台灣家具故鄉，<br>多數人從未聽說它在哪裡</h3>
+    <p class="card-hook">「彰化永靖號稱『家具故鄉』，台灣一半以上的系統家具零組件和傳統木作家具從這裡出去。這個鄉鎮的人口才四萬人，但家具廠密度是全台最高的。」</p>
+    <p class="card-detail">永靖的家具產業興起於1950年代，現在已是三代同堂的家族產業聚落。系統家具的鉸鍊、滑軌、邊封條等五金配件，很多也在這裡或周邊配套生產，形成完整的垂直供應鏈。ABS邊封條（系統家具板材側面那條塑膠條）的材料跟汽車儀表板的材料是同種，差別只在配色和厚度。</p>
+    <div class="card-cross">
+      <span class="cross-label">跨界應用 →</span>
+      <div class="cross-items">
+        <span class="cross-tag">IKEA代工供應鏈</span>
+        <span class="cross-tag">汽車內裝材料</span>
+        <span class="cross-tag">產業聚落地理</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-region="南部">
+    <div class="card-num">024</div>
+    <span class="card-industry">鐵皮屋</span><span class="card-location">南台灣</span>
+    <h3 class="card-object">南台灣的鐵皮屋，<br>是世界上最進化的氣候適應建築之一</h3>
+    <p class="card-hook">「被視為低級建築的鐵皮屋，其實是台灣民間在高溫、颱風、地震複合環境下，幾十年反覆試誤演化出來的一種在地建築邏輯。」</p>
+    <p class="card-detail">鐵皮屋的鍍鋅鋼板重量輕、颱風時受風面積小，倒了也不像RC砸死人。南部日照強，加一層隔熱棉就解決熱問題。台灣的鐵皮屋使用鍍鋅鋼板（galvanized steel）的鋅塗層技術，跟汽車底盤防腐是同一種技術。它被建築師鄙視，卻是台灣分佈最廣的「人民建築」，記錄著台灣人對環境的務實回應。</p>
+    <div class="card-cross">
+      <span class="cross-label">跨界應用 →</span>
+      <div class="cross-items">
+        <span class="cross-tag">汽車底盤防腐</span>
+        <span class="cross-tag">在地智慧</span>
+        <span class="cross-tag">氣候適應建築</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-note">
+    台材有聲 — 住的背面<br>
+    全台冷知識盤點 初稿<br>
+    共 24 則，持續增補中
+  </div>
+  <div class="total">24</div>
+</footer>
+
+<script>
+const btns = document.querySelectorAll('.filter-btn');
+const cards = document.querySelectorAll('.card');
+const countNum = document.getElementById('countNum');
+
+function updateCount() {
+  const visible = document.querySelectorAll('.card:not(.hidden)').length;
+  countNum.textContent = visible;
+}
+
+btns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    btns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+    cards.forEach(card => {
+      if (filter === 'all' || card.dataset.region === filter) {
+        card.classList.remove('hidden');
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+    updateCount();
+  });
+});
+</script>
+</body>
+</html>
